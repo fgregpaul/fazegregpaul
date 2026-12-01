@@ -32,6 +32,14 @@
 /* ===== Basics ===== */
 *, ::before, ::after { box-sizing: border-box; }
 
+/* always save room for the scrollbar, so short and long pages line up exactly */
+html { scrollbar-gutter: stable; }
+
+/* every color fades at the exact same speed when you flip dark mode */
+body, header, a, .essay-date, blockquote {
+  transition: color .2s linear, background-color .2s linear, border-color .2s linear;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -40,7 +48,6 @@ body {
   font-variation-settings: "opsz" 24; /* Newsreader 24pt, same cut Dario uses */
   font-size: 1.25rem;
   line-height: 1.6;
-  transition: color .2s linear, background-color .2s linear;
 }
 
 p { margin: 0 0 1em; }
@@ -49,7 +56,6 @@ a {
   color: var(--text);
   text-decoration: underline 0.08em;
   text-underline-offset: 0.1em;
-  transition: color .2s linear;
 }
 a:hover { color: var(--text-secondary); }
 
@@ -72,7 +78,8 @@ header {
   background: var(--bg);
   margin: 15px 0 25px;
   padding: 15px 0 10px;
-  transition: transform .3s cubic-bezier(.165,.84,.44,1), background-color .2s;
+  transition: color .2s linear, background-color .2s linear,
+              transform .3s cubic-bezier(.165,.84,.44,1); /* transform = hide on phone scroll */
 }
 header .container {
   display: flex;
