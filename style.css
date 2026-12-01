@@ -1,0 +1,185 @@
+/* ===== Colors (same palette as darioamodei.com) ===== */
+:root {
+  --ivory-light: #faf9f5;
+  --ivory: #f0eee6;
+  --cloud: #b0aea5;
+  --slate-light: #5e5d59;
+  --slate-dark: #1f1e1d;
+
+  /* light mode */
+  --bg: var(--ivory);
+  --text: var(--slate-dark);
+  --text-secondary: var(--slate-light);
+  --border: #d1cfc5;
+}
+
+/* dark mode */
+:root[data-color-mode="dark"] {
+  --bg: var(--slate-dark);
+  --text: var(--ivory);
+  --text-secondary: var(--cloud);
+  --border: var(--slate-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode="light"]) {
+    --bg: var(--slate-dark);
+    --text: var(--ivory);
+    --text-secondary: var(--cloud);
+    --border: var(--slate-light);
+  }
+}
+
+/* ===== Basics ===== */
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Newsreader", georgia, serif;
+  font-variation-settings: "opsz" 24; /* Newsreader 24pt, same cut Dario uses */
+  font-size: 1.25rem;
+  line-height: 1.6;
+  transition: color .2s linear, background-color .2s linear;
+}
+
+p { margin: 0 0 1em; }
+
+a {
+  color: var(--text);
+  text-decoration: underline 0.08em;
+  text-underline-offset: 0.1em;
+  transition: color .2s linear;
+}
+a:hover { color: var(--text-secondary); }
+
+h1 { font-size: 3.1em; font-weight: 700; line-height: 1.1; margin: 0 0 .2em; }
+h2 { font-size: 1.6em; font-weight: 600; line-height: 1.2; margin: 1em 0 .5em; }
+h3 { font-size: 1.2em; font-weight: 600; line-height: 1.2; margin: 1em 0 .7em; }
+
+/* the narrow center column */
+.container {
+  width: 100%;
+  max-width: 38.75rem;
+  padding-inline: 1.25rem;
+  margin-inline: auto;
+}
+
+/* ===== Header (name + toggle) ===== */
+header {
+  position: relative;
+  z-index: 5;
+  background: var(--bg);
+  margin: 15px 0 25px;
+  padding: 15px 0 10px;
+  transition: transform .3s cubic-bezier(.165,.84,.44,1), background-color .2s;
+}
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.site-name {
+  font-size: 1.44em;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+.site-name:hover { color: var(--text); }
+
+/* ===== Dark mode switch ===== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+  transform: translateY(-2px);
+}
+.switch input { opacity: 0; width: 0; height: 0; margin: 0; appearance: none; }
+.switch label {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border: 1px solid var(--slate-dark);
+  border-radius: 2rem;
+  background: var(--ivory-light);
+}
+.switch label::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--slate-dark);
+  transition: transform .2s;
+}
+:root[data-color-mode="dark"] .switch label::before { transform: translateX(20px); }
+.switch input:focus-visible + label { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* ===== Home page ===== */
+.hidden-title {           /* screen readers only, like Dario's */
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; white-space: nowrap; border: 0; padding: 0;
+}
+.intro p { overflow-wrap: anywhere; } /* lets one giant word wrap */
+
+.list-section { margin-top: 1.3em; }
+.list-section:last-child { margin-bottom: 3em; }
+.list-section h2 { font-size: 1.2em; margin: 0 0 .7em; }
+
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .8em;
+}
+.link-list li { padding-left: 1em; }
+.link-list li::before {
+  content: "•";
+  display: inline-block;
+  margin-left: -.7em;
+  margin-right: .3em;
+}
+
+/* ===== Essay pages ===== */
+.essay-title { text-wrap: balance; margin: .6em 0 .1em; }
+.essay-subtitle { font-size: 1.1em; font-style: italic; margin: 0; }
+.essay-date { color: var(--text-secondary); font-size: .9em; margin: 2em 0 1em; }
+.essay-body { text-wrap: pretty; margin-bottom: 3em; }
+.essay-body blockquote {
+  border-left: 1px solid var(--border);
+  font-style: italic;
+  margin: 2em 0;
+  padding: .25em 0 .1em 1.25em;
+  line-height: 1.5em;
+}
+.epigraph { text-align: center; margin: 2.5em 0; }   /* centered quote at the top */
+.epigraph p { margin: 0 0 .3em; }
+.pi { overflow-wrap: anywhere; }                       /* lets a huge number wrap */
+.essay-body hr { border: 0; height: auto; }          /* section break: ⁂ */
+.essay-body hr::after {
+  content: "⁂";
+  display: block;
+  text-align: center;
+  margin: 1em auto;
+  font-family: serif;
+  font-size: 1.5em;
+  font-weight: 200;
+}
+
+/* ===== Phones & tablets ===== */
+@media (max-width: 991px) {
+  .container { width: 80%; max-width: none; padding-inline: 10px; }
+  header { position: sticky; top: 0; }
+  header[data-hidden] { transform: translateY(-5rem); }
+}
+@media (max-width: 767px) {
+  h1 { font-size: 2.4em; }
+}
+@media (max-width: 479px) {
+  .container { width: 95%; }
+}
